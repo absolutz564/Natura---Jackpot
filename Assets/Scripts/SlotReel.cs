@@ -46,7 +46,7 @@ public class SlotReel : MonoBehaviour
             itemRects[i] = CreateItemObject(items[i], i);
         }
 
-        scrollOffset = 0f;
+        scrollOffset = Random.Range(0, items.Count) * itemHeight;
         UpdateItemPositions();
     }
 

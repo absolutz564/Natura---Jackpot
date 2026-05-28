@@ -152,13 +152,15 @@ public class SlotMachineManager : MonoBehaviour
 
     private void OnButtonPressed()
     {
-        switch (state)
-        {
-            case GameState.Idle:        SpinAll();   break;
-            case GameState.AllSpinning: StopReel1(); break;
-            case GameState.Reel1Stopped:StopReel2(); break;
-            case GameState.Reel2Stopped:StopReel3(); break;
-            case GameState.ShowResult:  ResetGame(); break;
+        if (!resultPanel.activeSelf) {
+            switch (state)
+            {
+                case GameState.Idle:        SpinAll();   break;
+                case GameState.AllSpinning: StopReel1(); break;
+                case GameState.Reel1Stopped:StopReel2(); break;
+                case GameState.Reel2Stopped:StopReel3(); break;
+                case GameState.ShowResult:  ResetGame(); break;
+            }
         }
     }
 

@@ -636,6 +636,7 @@ GameObject:
   - component: {fileID: 958686292}
   - component: {fileID: 958686295}
   - component: {fileID: 958686296}
+  - component: {fileID: 958686297}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -794,6 +795,19 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &958686297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 958686290}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8f825b7c78c0764a99844bf04c59a5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: 2
 --- !u!1 &1111088822
 GameObject:
   m_ObjectHideFlags: 0
@@ -808,6 +822,7 @@ GameObject:
   - component: {fileID: 1111088824}
   - component: {fileID: 1111088827}
   - component: {fileID: 1111088828}
+  - component: {fileID: 1111088829}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -966,6 +981,19 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1111088829
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1111088822}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8f825b7c78c0764a99844bf04c59a5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: 2
 --- !u!1 &1119797982
 GameObject:
   m_ObjectHideFlags: 0

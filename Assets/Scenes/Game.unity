@@ -1538,7 +1538,7 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: d9131673efe309a4e9b43c15421b1641, type: 3}
     backgroundColor: {r: 0.98, g: 0.97, b: 0.93, a: 1}
   itemHeight: 310
-  spinSpeed: 3800
+  spinSpeed: 1200
   showLabel: 1
 --- !u!1 &652432683
 GameObject:
@@ -2055,7 +2055,7 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: d9131673efe309a4e9b43c15421b1641, type: 3}
     backgroundColor: {r: 0.98, g: 0.97, b: 0.93, a: 1}
   itemHeight: 310
-  spinSpeed: 3800
+  spinSpeed: 1200
   showLabel: 1
 --- !u!1001 &783116184
 PrefabInstance:
@@ -3374,6 +3374,152 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1160992213}
   m_CullTransparentMesh: 1
+--- !u!1 &1162013142
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1162013143}
+  - component: {fileID: 1162013146}
+  - component: {fileID: 1162013145}
+  - component: {fileID: 1162013144}
+  - component: {fileID: 1162013147}
+  m_Layer: 0
+  m_Name: Button
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1162013143
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1162013142}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1367079905}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1162013144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1162013142}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 1162013145}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1367079908}
+        m_TargetAssemblyTypeName: SceneManager, Assembly-CSharp
+        m_MethodName: LoadScene
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Menu
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &1162013145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1162013142}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.003921569}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1162013146
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1162013142}
+  m_CullTransparentMesh: 1
+--- !u!114 &1162013147
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1162013142}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8f825b7c78c0764a99844bf04c59a5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: 2
 --- !u!1001 &1175540125
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3598,7 +3744,7 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: d9131673efe309a4e9b43c15421b1641, type: 3}
     backgroundColor: {r: 0.98, g: 0.97, b: 0.93, a: 1}
   itemHeight: 310
-  spinSpeed: 3800
+  spinSpeed: 1200
   showLabel: 1
 --- !u!4 &1233491456 stripped
 Transform:
@@ -3843,6 +3989,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1233491456}
+  - {fileID: 1162013143}
   m_Father: {fileID: 1800158420}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -3900,7 +4047,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46740d7940c8d624ea79d01e36cbfe52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isAutoLoad: 1
+  isAutoLoad: 0
   nextScene: Menu
   delay: 5
 --- !u!1001 &1368957037
@@ -4881,7 +5028,7 @@ MonoBehaviour:
   - {fileID: 774954876}
   - {fileID: 1175540127}
   - {fileID: 2008099597}
-  winChance: 100
+  winChance: 50
   colorNormal: {r: 1, g: 1, b: 1, a: 1}
   colorDisabled: {r: 0.55, g: 0.55, b: 0.55, a: 1}
 --- !u!4 &1623517401
@@ -5212,6 +5359,7 @@ GameObject:
   - component: {fileID: 1824629284}
   - component: {fileID: 1824629281}
   - component: {fileID: 1824629285}
+  - component: {fileID: 1824629286}
   m_Layer: 0
   m_Name: ActionButton
   m_TagString: Untagged
@@ -5365,6 +5513,19 @@ MonoBehaviour:
   speed: 0.8
   animatorToDisable: {fileID: 0}
   disableAnimatorAfter: 2
+--- !u!114 &1824629286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1824629279}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8f825b7c78c0764a99844bf04c59a5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: 2
 --- !u!1001 &1832020553
 PrefabInstance:
   m_ObjectHideFlags: 0
