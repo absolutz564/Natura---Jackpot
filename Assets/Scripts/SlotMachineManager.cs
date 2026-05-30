@@ -26,17 +26,23 @@ public class SlotMachineManager : MonoBehaviour
     [Header("Efeitos de brilho (LightVFX)")]
     public GameObject[] effectsShine;
 
-    [Header("Chance de vitória (0 = nunca, 100 = sempre)")]
-    public int winChance = 50;
+    [Header("Probabilidades de outcome (auto-normalizadas — não precisam somar 100)")]
+    [Range(0f, 100f)] public float probNoMatch       = 70f;  // outcome 0
+    [Range(0f, 100f)] public float probMatchNormal   = 25f;  // outcome 1
+    [Range(0f, 100f)] public float probJackpot       = 5f;   // outcome 2
+
+    [Header("Item de jackpot")]
+    [Tooltip("Índice (em SlotReel.items) do símbolo que representa o JACKPOT máximo.")]
+    public int jackpotItemIndex = 0;
 
     [Header("Cores do botão")]
     public Color colorNormal = new Color(0.85f, 0.05f, 0.05f);
-    public Color colorDisabled = new Color(0.55f, 0.55f, 0.55f);
+    public Color colorDisabled = new Color(0.85f, 0.05f, 0.05f);
 
     private enum GameState { Idle, AllSpinning, Reel1Stopped, Reel2Stopped, ShowResult }
     private GameState state = GameState.Idle;
 
-    private bool isWinRound;
+    private int outcome;                                         // 0=sem match, 1=3 normais, 2=jackpot
     private int targetReel1, targetReel2, targetReel3;
 
     private Coroutine shineRoutine;
@@ -168,21 +174,31 @@ public class SlotMachineManager : MonoBehaviour
 
     private void SpinAll()
     {
-        // Decide o resultado ANTES de girar para garantir match real nos reels
-        isWinRound = Random.Range(0, 100) < winChance;
+        // Decide outcome ANTES de girar pra forçar o visual a casar com o resultado
+        outcome = RollOutcome();
 
-        if (isWinRound)
+        int count = Mathf.Min(reel1.items.Count, Mathf.Min(reel2.items.Count, reel3.items.Count));
+        int jackpotIdx = Mathf.Clamp(jackpotItemIndex, 0, count - 1);
+
+        if (outcome == 2)
         {
-            int t = Random.Range(0, reel1.items.Count);
-            targetReel1 = targetReel2 = targetReel3 = t;
+            targetReel1 = targetReel2 = targetReel3 = jackpotIdx;
+        }
+        else if (outcome == 1)
+        {
+            // 3 iguais de qualquer item NÃO jackpot
+            int idx;
+            do { idx = Random.Range(0, count); }
+            while (idx == jackpotIdx && count > 1);
+            targetReel1 = targetReel2 = targetReel3 = idx;
         }
         else
         {
+            // Sem match — garante que o reel3 difere dos demais
             targetReel1 = Random.Range(0, reel1.items.Count);
             targetReel2 = Random.Range(0, reel2.items.Count);
-            // Garante que o reel3 seja diferente do reel1 (evita vitória acidental)
             do { targetReel3 = Random.Range(0, reel3.items.Count); }
-            while (reel3.items.Count > 1 && targetReel3 == targetReel1);
+            while (reel3.items.Count > 1 && targetReel3 == targetReel1 && targetReel1 == targetReel2);
         }
 
         reel1?.StartSpinning();
@@ -190,6 +206,16 @@ public class SlotMachineManager : MonoBehaviour
         reel3?.StartSpinning();
         state = GameState.AllSpinning;
         UpdateHintText();
+    }
+
+    // Sorteia outcome 0/1/2 com as probabilidades normalizadas
+    private int RollOutcome()
+    {
+        float total = Mathf.Max(0.0001f, probNoMatch + probMatchNormal + probJackpot);
+        float r = Random.Range(0f, total);
+        if (r < probNoMatch) return 0;
+        if (r < probNoMatch + probMatchNormal) return 1;
+        return 2;
     }
 
     // ── Stop individual ───────────────────────────────────────────────────────
@@ -250,21 +276,14 @@ public class SlotMachineManager : MonoBehaviour
 
     private void ShowResult()
     {
-        bool win = isWinRound;
+        bool win = outcome > 0;
 
-        if (resultPanel != null)
-        {
-            resultPanel.SetActive(true);
-            Image panelImg = resultPanel.GetComponent<Image>();
-        }
-
-        if (resultImage != null)
-            resultImage.sprite = win ? winSprite : loseSprite;
+        if (resultPanel != null) resultPanel.SetActive(true);
+        if (resultImage != null) resultImage.sprite = win ? winSprite : loseSprite;
 
         StopShine();
 
-        if (win)
-            confettiSystem?.PlayConfetti();
+        if (win) confettiSystem?.PlayConfetti();
 
         UpdateHintText();
     }
