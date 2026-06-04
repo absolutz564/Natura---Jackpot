@@ -21,6 +21,16 @@ public class SlotReel : MonoBehaviour
     public float itemHeight = 170f;
     public float spinSpeed = 3800f;
 
+    [Header("Parada")]
+    [Tooltip("Voltas extras antes de parar após clicar. Menor = para mais rápido. 0 = para no alvo mais próximo.")]
+    [Range(0f, 3f)]
+    public float stopRotations = 1f;
+
+    [Tooltip("Suavidade da desaceleração. 1 = entrada de velocidade contínua (sem solavanco). " +
+             "Menor que 1 = parada mais rápida/seca (pequena queda de velocidade ao começar a parar).")]
+    [Range(0.4f, 1f)]
+    public float decelSmoothness = 1f;
+
     [Header("Aparência")]
     public bool showLabel = true;
 
@@ -211,16 +221,17 @@ public class SlotReel : MonoBehaviour
         float currentMod = scrollOffset % totalHeight;
         float dist = (targetMod - currentMod + totalHeight) % totalHeight;
 
-        // Garante que role ao menos meio ciclo antes de parar
-        if (dist < itemHeight * 0.5f) dist += totalHeight;
+        // Adiciona as voltas extras configuráveis (controla quanto roda antes de parar)
+        dist += stopRotations * totalHeight;
 
         float startOffset = scrollOffset;
         float finalOffset = scrollOffset + dist;
 
         // duration calculado para que a velocidade inicial da curva ease-out cúbica
         // seja igual a spinSpeed: d/dt[lerp(0,dist,1-(1-t)^3)] @ t=0 = dist*3/duration
-        // → duration = dist*3/spinSpeed  (sem solavanco de aceleração ao parar)
-        float duration = dist * 3f / spinSpeed;
+        // → duration = dist*3/spinSpeed  dá entrada de velocidade contínua (sem solavanco).
+        // decelSmoothness < 1 encurta a duração → parada mais seca (leve queda de velocidade ao iniciar).
+        float duration = dist * 3f / spinSpeed * decelSmoothness;
         float elapsed = 0f;
 
         while (elapsed < duration)

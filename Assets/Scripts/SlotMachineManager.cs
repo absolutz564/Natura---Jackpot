@@ -31,6 +31,10 @@ public class SlotMachineManager : MonoBehaviour
     [Range(0f, 100f)] public float probMatchNormal   = 25f;  // outcome 1
     [Range(0f, 100f)] public float probJackpot       = 5f;   // outcome 2
 
+    [Tooltip("Os valores acima são apenas o FALLBACK: na 1ª execução geram o StreamingAssets/slot_config.json. " +
+             "Depois disso, o arquivo manda — edite-o sem gerar build.")]
+    public bool reloadConfigEachRound = true;
+
     [Header("Item de jackpot")]
     [Tooltip("Índice (em SlotReel.items) do símbolo que representa o JACKPOT máximo.")]
     public int jackpotItemIndex = 0;
@@ -44,11 +48,15 @@ public class SlotMachineManager : MonoBehaviour
 
     private int outcome;                                         // 0=sem match, 1=3 normais, 2=jackpot
     private int targetReel1, targetReel2, targetReel3;
+    private bool previewReady;                                   // bloqueia spin até preview chegar do servidor
+    private float roundStartTime;
 
     private Coroutine shineRoutine;
 
     private void Start()
     {
+        LoadConfig();
+
         FixCanvasForParticles();
         FixParticleSortingOrder();
 
@@ -62,9 +70,35 @@ public class SlotMachineManager : MonoBehaviour
         if (resultPanel != null)
             resultPanel.SetActive(false);
 
-        SetButtonEnabled(true);
         UpdateHintText();
         StartShine();
+
+        // Regra do servidor: botão só libera depois do preview chegar.
+        SetButtonEnabled(false);
+        RefreshPreview();
+    }
+
+    private void RefreshPreview()
+    {
+        previewReady = false;
+        SetButtonEnabled(false);
+
+        if (PrizeManager.Instance == null)
+        {
+            // Failsafe: sem PrizeManager (cena de teste), libera o botão pra não travar.
+            previewReady = true;
+            SetButtonEnabled(true);
+            return;
+        }
+
+        PrizeManager.Instance.gameType = PrizeManager.GameTypeOption.JACKPOT_ROSACEA;
+        PrizeManager.Instance.FetchPreview(p =>
+        {
+            previewReady = true;
+            SetButtonEnabled(true);
+            if (p?.preview != null)
+                Debug.Log($"[Jackpot] Preview: tier={p.targetTierLabel} candidato={p.preview.candidateGiftName} chance={p.preview.chancePct:F1}%");
+        });
     }
 
     // Muda o Canvas de Screen Space Overlay para Screen Space Camera,
@@ -174,6 +208,14 @@ public class SlotMachineManager : MonoBehaviour
 
     private void SpinAll()
     {
+        // Sem preview confirmado, não gira (regra do servidor).
+        if (!previewReady) return;
+
+        // Recarrega o JSON pra valer edições feitas com o jogo aberto.
+        if (reloadConfigEachRound) LoadConfig();
+
+        roundStartTime = Time.time;
+
         // Decide outcome ANTES de girar pra forçar o visual a casar com o resultado
         outcome = RollOutcome();
 
@@ -206,6 +248,26 @@ public class SlotMachineManager : MonoBehaviour
         reel3?.StartSpinning();
         state = GameState.AllSpinning;
         UpdateHintText();
+    }
+
+    // ── Config externo (StreamingAssets/slot_config.json) ─────────────────────
+
+    // Lê o JSON e aplica nas probabilidades. Usa os valores atuais do Inspector
+    // como fallback (e como conteúdo do arquivo gerado na 1ª execução).
+    private void LoadConfig()
+    {
+        SlotConfig fallback = new SlotConfig
+        {
+            probNoMatch     = probNoMatch,
+            probMatchNormal = probMatchNormal,
+            probJackpot     = probJackpot,
+        };
+
+        SlotConfig cfg = SlotConfigLoader.Load(fallback);
+
+        probNoMatch     = cfg.probNoMatch;
+        probMatchNormal = cfg.probMatchNormal;
+        probJackpot     = cfg.probJackpot;
     }
 
     // Sorteia outcome 0/1/2 com as probabilidades normalizadas
@@ -276,16 +338,55 @@ public class SlotMachineManager : MonoBehaviour
 
     private void ShowResult()
     {
-        bool win = outcome > 0;
-
-        if (resultPanel != null) resultPanel.SetActive(true);
-        if (resultImage != null) resultImage.sprite = win ? winSprite : loseSprite;
-
         StopShine();
 
+        // Durante a espera (servidor + download da imagem) o painel fica fechado
+        // e o botão bloqueado pra não pular a tela antes da hora.
+        SetButtonEnabled(false);
+
+        // Quem decide win/lose visual é o servidor — não o outcome local.
+        // Ex.: outcome=2 (jackpot) mas evento fora do horário → servidor nega, mostra loseSprite.
+        if (PrizeManager.Instance == null)
+        {
+            // Failsafe: sem API, cai no outcome local.
+            OpenResultPanel(outcome > 0);
+            return;
+        }
+
+        PrizeManager.Instance.OnPrizeReady.RemoveAllListeners();
+        PrizeManager.Instance.OnNoPrize.RemoveAllListeners();
+
+        // Vitória: só abre a tela quando a imagem do prêmio já está pronta
+        // (ou já caiu no fallback, em caso de erro/timeout no download).
+        PrizeManager.Instance.OnPrizeReady.AddListener(_ => OpenResultPanel(true));
+
+        // Derrota / sem prêmio: não depende de imagem, abre imediatamente.
+        PrizeManager.Instance.OnNoPrize.AddListener(reason =>
+        {
+            Debug.Log($"[Jackpot] Sem prêmio. Motivo: {reason}");
+            OpenResultPanel(false);
+        });
+
+        PrizeManager.LastGameDurationSeconds = Time.time - roundStartTime;
+        PrizeManager.Instance.AwardPrize(discreteOutcome: outcome);
+    }
+
+    // Abre o painel de resultado com tudo já pronto (imagem, sprite win/lose, confete).
+    private void OpenResultPanel(bool win)
+    {
+        if (resultPanel != null) resultPanel.SetActive(true);
+        ApplyResultVisual(win);
+        SetButtonEnabled(true);     // libera o "CONTINUAR"
+        UpdateHintText();
+    }
+
+    private void ApplyResultVisual(bool win)
+    {
+        if (resultImage != null) resultImage.sprite = win ? winSprite : loseSprite;
         if (win) confettiSystem?.PlayConfetti();
 
-        UpdateHintText();
+        // Win/loss compartilham o mesmo panel — esconde nome/imagem do brinde quando perde.
+        PrizeManager.Instance?.SetPrizeUIVisible(win);
     }
 
     private void ResetGame()
@@ -298,6 +399,9 @@ public class SlotMachineManager : MonoBehaviour
 
         state = GameState.Idle;
         UpdateHintText();
+
+        // Renova preview pra próxima rodada (servidor pode rebalancear o tier)
+        RefreshPreview();
     }
 
     // ── Helpers ───────────────────────────────────────────────────────────────
