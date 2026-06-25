@@ -1134,6 +1134,7 @@ MonoBehaviour:
     dispensedInPeriod: 0
   DebugForceOffline: 0
   imageCacheTtlSec: 3600
+  logBodyMaxChars: 0
 --- !u!4 &1345796457
 Transform:
   m_ObjectHideFlags: 0

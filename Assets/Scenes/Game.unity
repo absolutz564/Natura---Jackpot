@@ -2367,7 +2367,7 @@ MonoBehaviour:
   gameType: 1
   defaultDurationSec: 30
   autoAwardOnStart: 0
-  autoFetchPreviewOnStart: 1
+  autoFetchPreviewOnStart: 0
   prizeImage: {fileID: 669650916}
   prizeNameText: {fileID: 1951637803}
   fallbackSprite: {fileID: 21300000, guid: a9208d75adff7a54fa4f5955927aa139, type: 3}
@@ -5176,11 +5176,7 @@ MonoBehaviour:
   - {fileID: 774954876}
   - {fileID: 1175540127}
   - {fileID: 2008099597}
-  probNoMatch: 70
-  probMatchNormal: 25
-  probJackpot: 5
-  reloadConfigEachRound: 1
-  jackpotItemIndex: 0
+  winningItemIndex: 0
   colorNormal: {r: 1, g: 1, b: 1, a: 1}
   colorDisabled: {r: 1, g: 1, b: 1, a: 1}
 --- !u!4 &1623517401
